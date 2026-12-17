@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: my-app
+    runtime: python
+    startCommand: python -m app.serve2
+    healthCheckPath: /ready
+    envVars:
+      - key: APP_KEY
+        sync: false
+      - key: PARTNER_URL
+        sync: false
+      - key: PARTNER_TOKEN
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false

@@ -1,0 +1,124 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "event gate app",
+  "version": "2.1"
+ },
+ "paths": {
+  "/": {
+   "get": {
+    "summary": "The page: a form and the last answers",
+    "security": []
+   },
+   "post": {
+    "summary": "The form sends one input",
+    "security": []
+   }
+  },
+  "/api/answer": {
+   "get": {
+    "summary": "F5 One answer: GET /api/answer?id=N gives one saved answer (400 for a bad id, 404 when there is no such answer).",
+    "security": []
+   }
+  },
+  "/api/batch": {
+   "post": {
+    "summary": "F4 Batch: POST /api/batch with the API key and a JSON list of up to 20 inputs gives one answer (or the errors) for each.",
+    "security": [
+     {
+      "key": []
+     }
+    ]
+   }
+  },
+  "/api/docs": {
+   "get": {
+    "summary": "F6 API docs: GET /api/docs lists every route of the app (v1 and v2), whether it needs the key, and what it does.",
+    "security": []
+   }
+  },
+  "/api/export.csv": {
+   "get": {
+    "summary": "F1 Export: GET /api/export.csv with the API key gives every answer as a CSV file (opens in any spreadsheet).",
+    "security": [
+     {
+      "key": []
+     }
+    ]
+   }
+  },
+  "/api/predict": {
+   "post": {
+    "summary": "One answer for one JSON input",
+    "security": [
+     {
+      "key": []
+     }
+    ]
+   }
+  },
+  "/api/range": {
+   "get": {
+    "summary": "Team feature (Asha's PR 1, fixed after review): GET /api/range?from=1&to=10 gives the answers with ids from..to (at most",
+    "security": []
+   }
+  },
+  "/api/recent": {
+   "get": {
+    "summary": "The 10 newest answers",
+    "security": []
+   }
+  },
+  "/api/search": {
+   "get": {
+    "summary": "F2 Search: GET /api/search?label=...&limit=... gives the newest answers, only one label if you ask (limit 1 to 100).",
+    "security": []
+   }
+  },
+  "/api/stats": {
+   "get": {
+    "summary": "F3 Stats: GET /api/stats gives how many answers there are, how many of each label, and the average score.",
+    "security": []
+   }
+  },
+  "/api/version": {
+   "get": {
+    "summary": "Pair feature (you drive, Asha navigates): GET /api/version says the app version and how many feature routes it has.",
+    "security": []
+   }
+  },
+  "/health": {
+   "get": {
+    "summary": "Is the app up? (and how many answers)",
+    "security": []
+   }
+  },
+  "/hooks/partner": {
+   "post": {
+    "summary": "Webhook: POST /hooks/partner receives events from the partner. Only a correct X-Signature (HMAC-SHA256 of the body with ",
+    "security": []
+   }
+  },
+  "/metrics": {
+   "get": {
+    "summary": "Requests, errors, slowest call",
+    "security": []
+   }
+  },
+  "/ready": {
+   "get": {
+    "summary": "Ready check: GET /ready says 200 only when the database answers and every setting is there; else 503 with the missing na",
+    "security": []
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "key": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "X-API-Key"
+   }
+  }
+ }
+}
